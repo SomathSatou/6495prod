@@ -63,6 +63,7 @@ export const WORKS: Work[] = [
     slug: 'campagne-municipale-2026-trelaze',
     title: 'Campagne municipale 2026 — Trélazé',
     category: 'portfolio',
+    images: ['/thumbs/trelaze.png'],
     role: 'Campagne numérique',
     description: 'Campagne numérique pour les élections municipales 2026 à Trélazé.',
     links: [{ label: 'Instagram @tae.battais', url: 'https://www.instagram.com/tae.battais/' }],
@@ -100,12 +101,6 @@ export const WORKS: Work[] = [
     links: [{ label: 'YouTube', url: 'https://youtu.be/Rhm9nWSco2A' }],
   },
   {
-    slug: 'printemps-des-jeunes',
-    title: 'Printemps des jeunes',
-    category: 'portfolio',
-    description: 'Vidéo en cours d\'import — à venir.',
-  },
-  {
     slug: 'kapsule',
     images: ['/thumbs/kapsule.jpg'],
     title: 'Kapsule',
@@ -118,6 +113,16 @@ export const WORKS: Work[] = [
   },
 
   // ——— Podcasts & Radio ———
+  {
+    slug: 'barbecue-rugby',
+    title: 'Barbecue Rugby — Barbecue Sport Club',
+    category: 'son',
+    description:
+      "Talk rugby en mode barbecue, en direct sur YouTube, Twitch et Facebook puis en replay audio — j'y officie sous le pseudo Bilal Rugbyx.",
+    links: [
+      { label: 'Écouter le podcast', url: 'https://barbecuesportclub.lepodcast.fr/' },
+    ],
+  },
   {
     slug: 'la-gouline',
     images: ['/thumbs/la-gouline.jpg'],

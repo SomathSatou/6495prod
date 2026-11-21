@@ -26,3 +26,7 @@ dist-ssr
 # Sources DA volumineuses (~84 Mo) — les assets utilisés sont copiés dans public/
 3.Livrables/
 3.Livrables.rar
+
+# Matière première client (SOMATH) — les assets optimisés sont copiés dans public/
+Promp4/
+BEBOU.rar

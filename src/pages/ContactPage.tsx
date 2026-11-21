@@ -62,6 +62,9 @@ export default function ContactPage() {
             <a href="https://dune.univ-angers.fr/documents/dune12593" target="_blank" rel="noreferrer" className={chip}>
               Mémoire — DUNE
             </a>
+            <a href="https://barbecuesportclub.lepodcast.fr/" target="_blank" rel="noreferrer" className={chip}>
+              BBQ Rugby
+            </a>
           </div>
         </div>
       </div>

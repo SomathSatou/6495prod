@@ -1,32 +1,47 @@
-import { CATEGORIES, WORKS } from '../data/works'
+import { CATEGORIES, workBySlug } from '../data/works'
 import WorkCard from '../components/WorkCard'
 
+const FEATURED_SLUGS = ['campagne-municipale-2026-trelaze', 'montagne', 'la-fin-de-leur-monde']
+
 export default function Home() {
-  const featured = WORKS.slice(0, 3)
+  const featured = FEATURED_SLUGS.map((s) => workBySlug(s)).filter((w) => w !== undefined)
   return (
     <main>
-      {/* Hero — dégradé officiel de la charte */}
-      <section className="gradient-band px-6 md:px-10 py-20 md:py-28">
-        <img src="/logo-principal-blanc.png" alt="6495prod" className="h-32 md:h-44 w-auto mb-8" />
-        <p className="font-display uppercase tracking-widest text-sm text-text/80">
-          Book — production audiovisuelle
-        </p>
-        <h1 className="font-display text-4xl md:text-6xl font-bold mt-4 max-w-3xl leading-tight">
-          Documentaires, reportages, campagnes, podcasts.
-        </h1>
-        <p className="mt-6 max-w-xl text-text/85">
-          Montage, image, stratégie numérique. Productions réalisées notamment pour{' '}
-          <a href="https://infoscope.live/" target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-text">
-            Infoscope
-          </a>
-          .
-        </p>
-        <a
-          href="#/portfolio"
-          className="inline-block mt-8 px-6 py-3 bg-ink/70 hover:bg-ink font-display uppercase tracking-widest text-sm rounded-md transition-colors"
-        >
-          Voir le portfolio
-        </a>
+      {/* Hero — dégradé officiel de la charte + réact vidéo */}
+      <section className="gradient-band px-6 md:px-10 py-16 md:py-20">
+        <div className="flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-16">
+          <div className="shrink-0 text-center">
+            <video
+              controls
+              preload="metadata"
+              poster="/videos/react-musee-minecraft.jpg"
+              className="max-h-[70vh] w-auto rounded-lg border border-white/10 bg-black/40 inline-block"
+            >
+              <source src="/videos/react-musee-minecraft.mp4" type="video/mp4" />
+            </video>
+            <p className="mt-3 text-sm text-muted italic">
+              Petit réact détente — visite du musée Minecraft.
+            </p>
+          </div>
+          <div className="text-center lg:text-left lg:pt-8">
+            <h1 className="font-display text-4xl md:text-6xl font-bold max-w-3xl leading-tight">
+              Documentaires, reportages, campagnes, podcasts.
+            </h1>
+            <p className="mt-6 max-w-xl text-text/85 mx-auto lg:mx-0">
+              Montage, image, stratégie numérique. Productions réalisées notamment pour{' '}
+              <a href="https://infoscope.live/" target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-text">
+                Infoscope
+              </a>
+              .
+            </p>
+            <a
+              href="#/portfolio"
+              className="inline-block mt-8 px-6 py-3 bg-ink/70 hover:bg-ink font-display uppercase tracking-widest text-sm rounded-md transition-colors"
+            >
+              Voir le portfolio
+            </a>
+          </div>
+        </div>
       </section>
 
       {/* Sélection */}

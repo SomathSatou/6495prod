@@ -5,7 +5,7 @@ import Home from './pages/Home'
 import PortfolioIndex from './pages/PortfolioIndex'
 import CategoryPage from './pages/CategoryPage'
 import WorkPage from './pages/WorkPage'
-import CvPage from './pages/CvPage'
+import MissionsPage from './pages/MissionsPage'
 import ContactPage from './pages/ContactPage'
 
 /** Route courante dérivée du hash : '#/portfolio/son' → '/portfolio/son'. */
@@ -34,7 +34,7 @@ export default function App() {
   else if (route === '/portfolio') page = <PortfolioIndex />
   else if (workMatch) page = <WorkPage slug={workMatch[2]} />
   else if (catMatch) page = <CategoryPage category={catMatch[1]} />
-  else if (route === '/cv') page = <CvPage />
+  else if (route === '/missions' || route === '/cv') page = <MissionsPage />
   else if (route === '/infos-contact') page = <ContactPage />
   else page = <main className="px-6 md:px-10 py-10">Page introuvable.</main>
 

@@ -13,11 +13,11 @@ export default function Header({ route }: { route: string }) {
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-ink border-b border-white/10 px-6 md:px-10 py-4 flex flex-wrap items-center gap-x-8 md:gap-x-12 gap-y-4">
+    <header className="sticky top-0 z-50 bg-ink border-b border-white/10 px-6 md:px-10 py-3 flex flex-nowrap items-center gap-x-8 md:gap-x-12">
       <a href="#/" className="inline-flex shrink-0">
-        <img src="/logo-principal-blanc.png" alt="6495prod" className="h-14 md:h-16 w-auto" />
+        <img src="/logo-principal-blanc.png" alt="6495prod" className="h-20 md:h-24 w-auto" />
       </a>
-      <nav className="flex flex-wrap gap-x-6 gap-y-2 max-w-xl font-display text-sm md:text-base uppercase tracking-widest">
+      <nav className="flex flex-nowrap overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden gap-x-6 font-display text-sm md:text-base uppercase tracking-widest">
         {CATEGORIES.map((c) => (
           <a
             key={c.slug}
@@ -27,7 +27,7 @@ export default function Header({ route }: { route: string }) {
             • {c.label}
           </a>
         ))}
-        {link('/cv', 'CV')}
+        {link('/missions', 'Missions')}
         {link('/infos-contact', 'Infos / Contact')}
       </nav>
     </header>

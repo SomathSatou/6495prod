@@ -110,16 +110,19 @@ l'essentiel ». Le dégradé feu est la variante réservée aux réseaux sociaux
 ## 5. Arborescence du site
 
 ```
-/                       Accueil — hero (reel ou image forte), accès rapides
+/                       Accueil — hero vidéo (réact musée Minecraft),
+                        sélection Trélazé + Montagne + La Fin de leur monde
 #/portfolio             LE CENTRE — grille/catégories
   #/portfolio/documentaires   Documentaires & longs formats (Infoscope…)
-  #/portfolio/reportages      Reportages / vidéos courtes
-  #/portfolio/campagnes       Campagnes — chargé de campagne numérique
+  #/portfolio/portfolio       Reportages, clips & campagnes
   #/portfolio/son             Podcasts & radio
-  #/portfolio/:slug           Page œuvre : embeds + galerie + rôle + contexte
-#/cv                    CV — parcours, compétences (montage, image, numérique),
-                        bouton télécharger le PDF
-#/infos-contact         Bio courte, mail, Instagram, LinkedIn, mentions
+  #/portfolio/:category/:slug Page œuvre : embeds + galerie + rôle + contexte
+#/missions              « Mes 3 missions » — 3 photos cliquables (réalisation
+                        audiovisuelle, organisation d'événement, stratégie &
+                        consulting) + CV PDF à télécharger
+                        (#/cv conserve le même contenu pour compat)
+#/infos-contact         Mail, Instagram, LinkedIn, X, TikTok, carte de visite,
+                        renvois (Infoscope, mémoire, BBQ Rugby)
 ```
 
 **Renvois externes** intégrés : Infoscope.live (footer + section « réalisé
@@ -154,6 +157,8 @@ pour »), mémoire (lien ou PDF hébergé dans `public/`).
 
 ### Podcasts & radio
 
+- *Barbecue Rugby* — Barbecue Sport Club (lepodcast.fr), sous le pseudo
+  **Bilal Rugbyx**
 - *La Gouline* (Twitch, Infoscope — saison 2)
 - *La Soupe Angevine* (podcast Infoscope)
 - Autres émissions radio (à lister par le client)
