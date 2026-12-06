@@ -1,6 +1,6 @@
 # MEGAPLAN — 6495prod.com — Book en ligne
 
-**Client :** Medhi Bousquim — 6495prod (boîte de production)
+**Client :** Mehdi Bouqsim — 6495prod (boîte de production)
 **Objet :** site vitrine / book en ligne, portfolio au centre
 **Référence visuelle :** http://www.anaisnovembre.com/
 **Date :** 2026-10-17
