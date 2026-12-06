@@ -8,13 +8,15 @@ export default function WorkCard({ work }: { work: Work }) {
   const cover = work.images?.[0] ?? (yt ? `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg` : undefined)
 
   return (
-    <a href={`#/portfolio/${work.category}/${work.slug}`} className="card block group">
+    <a href={`/portfolio/${work.category}/${work.slug}`} className="card block group">
       <div className="aspect-video bg-gradient-to-br from-accent-deep/60 to-ink flex items-end p-4 relative overflow-hidden">
         {cover && (
           <img
             src={cover}
             alt={work.title}
             loading="lazy"
+            width={work.imageSize?.[0]}
+            height={work.imageSize?.[1]}
             onError={
               yt
                 ? (e) => {

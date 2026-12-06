@@ -13,7 +13,9 @@ export default function Home() {
           <div className="shrink-0 text-center">
             <video
               controls
-              preload="metadata"
+              preload="none"
+              width={540}
+              height={960}
               poster="/videos/react-musee-minecraft.jpg"
               className="max-h-[70vh] w-auto rounded-lg border border-white/10 bg-black/40 inline-block"
             >
@@ -25,17 +27,23 @@ export default function Home() {
           </div>
           <div className="text-center lg:text-left lg:pt-8">
             <h1 className="font-display text-4xl md:text-6xl font-bold max-w-3xl leading-tight">
-              Documentaires, reportages, campagnes, podcasts.
+              Réalisation et production audiovisuelle à Angers
             </h1>
+            <p className="font-display text-xl md:text-2xl mt-4">
+              Documentaires, reportages, campagnes, podcasts.
+            </p>
             <p className="mt-6 max-w-xl text-text/85 mx-auto lg:mx-0">
-              Montage, image, stratégie numérique. Productions réalisées notamment pour{' '}
+              6495prod est la structure de production audiovisuelle de Mehdi Bouqsim, réalisateur
+              et monteur vidéo à Angers. De l'écriture à la diffusion : réalisation de
+              documentaires et de reportages, clips et aftermovies, captation de lives et de
+              podcasts, campagnes numériques. Productions réalisées notamment pour{' '}
               <a href="https://infoscope.live/" target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-text">
                 Infoscope
               </a>
               .
             </p>
             <a
-              href="#/portfolio"
+              href="/portfolio"
               className="inline-block mt-8 px-6 py-3 bg-ink/70 hover:bg-ink font-display uppercase tracking-widest text-sm rounded-md transition-colors"
             >
               Voir le portfolio
@@ -60,7 +68,7 @@ export default function Home() {
           {CATEGORIES.map((c) => (
             <a
               key={c.slug}
-              href={`#/portfolio/${c.slug}`}
+              href={`/portfolio/${c.slug}`}
               className="px-5 py-3 bg-surface rounded-md font-display uppercase tracking-widest text-sm hover:text-accent transition-colors"
             >
               {c.label}

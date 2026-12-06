@@ -46,8 +46,11 @@ export default function ContactPage() {
         <div className="lg:col-start-2 lg:row-start-1 lg:row-span-3">
           <h2 className={heading}>Carte de visite</h2>
           <img
-            src="/carte-visite.png"
+            src="/carte-visite.webp"
             alt="Carte de visite 6495prod — logo scanimate"
+            width={1200}
+            height={848}
+            loading="lazy"
             className="mt-3 w-full max-w-md lg:max-w-none rounded-lg border border-white/10"
           />
           <div aria-hidden="true" className="hidden lg:block scanimate-bars h-5 opacity-30 mt-6" />

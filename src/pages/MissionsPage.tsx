@@ -2,22 +2,28 @@ import { useState } from 'react'
 
 const MISSIONS = [
   {
-    img: '/missions/realisation.jpg',
+    img: '/missions/realisation.webp',
     alt: 'Cadreur derrière une caméra sur trépied',
     title: 'Réalisation de contenu audiovisuel',
     text: "De l'écriture à la promotion, que ce soit un format court + long, un live ou un podcast, je propose un service adapté et sur-mesure.",
+    width: 900,
+    height: 504,
   },
   {
-    img: '/missions/evenement.jpg',
+    img: '/missions/evenement.webp',
     alt: "Groupe réuni en extérieur lors d'un événement",
     title: "Organisation d'événement",
     text: "Que ce soit une mission régie ou bien l'organisation d'une campagne, j'apporte à hauteur d'êtres humains.",
+    width: 771,
+    height: 580,
   },
   {
-    img: '/missions/strategie.jpg',
+    img: '/missions/strategie.webp',
     alt: 'Studio radio — prise de parole au micro',
     title: 'Stratégie et consulting',
     text: 'Des conseils adaptés à toutes les situations !',
+    width: 900,
+    height: 600,
   },
 ]
 
@@ -44,6 +50,8 @@ export default function MissionsPage() {
                 src={m.img}
                 alt={m.alt}
                 loading="lazy"
+                width={m.width}
+                height={m.height}
                 className="absolute inset-0 w-full h-full object-cover"
               />
               <div

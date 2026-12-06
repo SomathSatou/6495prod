@@ -1,14 +1,17 @@
-import { workBySlug } from '../data/works'
+import { CATEGORIES, workBySlug } from '../data/works'
 import Embed from '../components/Embed'
+import NotFound from '../components/NotFound'
 
 export default function WorkPage({ slug }: { slug: string }) {
   const work = workBySlug(slug)
-  if (!work) return <main className="px-6 md:px-10 py-10">Œuvre introuvable.</main>
+  if (!work) return <NotFound />
+
+  const cat = CATEGORIES.find((c) => c.slug === work.category)
 
   return (
     <main className="px-6 md:px-10 py-10 max-w-4xl">
-      <a href={`#/portfolio/${work.category}`} className="text-muted text-sm hover:text-text transition-colors">
-        ← {work.category}
+      <a href={`/portfolio/${work.category}`} className="text-muted text-sm hover:text-text transition-colors">
+        ← {cat?.label ?? work.category}
       </a>
       <h1 className="section-title mt-2">{work.title}</h1>
       <p className="text-muted mt-2">
@@ -28,7 +31,15 @@ export default function WorkPage({ slug }: { slug: string }) {
       {work.images && work.images.length > 0 && (
         <div className="grid sm:grid-cols-2 gap-4 mt-8">
           {work.images.map((src) => (
-            <img key={src} src={src} alt={work.title} loading="lazy" className="rounded-lg" />
+            <img
+              key={src}
+              src={src}
+              alt={work.title}
+              loading="lazy"
+              width={work.imageSize?.[0]}
+              height={work.imageSize?.[1]}
+              className="rounded-lg"
+            />
           ))}
         </div>
       )}

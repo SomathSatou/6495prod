@@ -21,7 +21,10 @@ export default function Footer() {
         <a href="https://infoscope.live/" target="_blank" rel="noreferrer" className="hover:text-text transition-colors">
           Infoscope
         </a>
-        <span className="ml-auto">© {new Date().getFullYear()} 6495prod</span>
+        <a href="/mentions-legales" className="hover:text-text transition-colors">
+          Mentions légales
+        </a>
+        <span className="ml-auto" suppressHydrationWarning>© {new Date().getFullYear()} 6495prod</span>
       </div>
     </footer>
   )

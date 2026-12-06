@@ -92,7 +92,7 @@ l'essentiel ». Le dégradé feu est la variante réservée aux réseaux sociaux
 | Frontend        | React 19 + TypeScript strict + Vite 7    | stack prouvée sur automia.org          |
 | Styles          | Tailwind CSS 4 + tokens `index.css`      | conventions du portfolio               |
 | Données         | `src/data/works.ts` + composants `Desc*` | pattern portfolio existant             |
-| Routing         | hash `#/` + clean URLs SEO + sitemap     | idem                                   |
+| Routing         | vraies URLs + prerender statique (SSR build) + sitemap | SEO optimal, pas de hash |
 | Backend         | **aucun** (statique)                     | « juste hébergement de média »         |
 | Contact         | mailto + liens réseaux                   | simple, pas de spam, pas de serveur    |
 | Médias vidéo    | embeds YouTube / Vimeo / CinéMutins / Twitch | léger, pas de bande passante       |
@@ -112,18 +112,23 @@ l'essentiel ». Le dégradé feu est la variante réservée aux réseaux sociaux
 ```
 /                       Accueil — hero vidéo (réact musée Minecraft),
                         sélection Trélazé + Montagne + La Fin de leur monde
-#/portfolio             LE CENTRE — grille/catégories
-  #/portfolio/documentaires   Documentaires & longs formats (Infoscope…)
-  #/portfolio/portfolio       Reportages, clips & campagnes
-  #/portfolio/son             Podcasts & radio
-  #/portfolio/:category/:slug Page œuvre : embeds + galerie + rôle + contexte
-#/missions              « Mes 3 missions » — 3 photos cliquables (réalisation
+/portfolio              LE CENTRE — grille/catégories
+  /portfolio/documentaires    Documentaires & longs formats (Infoscope…)
+  /portfolio/portfolio        Reportages, clips & campagnes
+  /portfolio/son              Podcasts & radio
+  /portfolio/:category/:slug  Page œuvre : embeds + galerie + rôle + contexte
+/missions               « Mes 3 missions » — 3 photos cliquables (réalisation
                         audiovisuelle, organisation d'événement, stratégie &
                         consulting) + CV PDF à télécharger
-                        (#/cv conserve le même contenu pour compat)
-#/infos-contact         Mail, Instagram, LinkedIn, X, TikTok, carte de visite,
+                        (/cv redirige en 301 vers /missions côté nginx)
+/infos-contact          Mail, Instagram, LinkedIn, X, TikTok, carte de visite,
                         renvois (Infoscope, mémoire, BBQ Rugby)
+/mentions-legales       Mentions légales (noindex, hors sitemap)
 ```
+
+Chaque route est prerendue en HTML statique au build
+(`scripts/prerender.mjs` : head SEO par page, JSON-LD, `dist/sitemap.xml`,
+`dist/robots.txt`, `dist/404.html`).
 
 **Renvois externes** intégrés : Infoscope.live (footer + section « réalisé
 pour »), mémoire (lien ou PDF hébergé dans `public/`).

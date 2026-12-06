@@ -10,7 +10,7 @@ export default function PortfolioIndex() {
         return (
           <section key={c.slug} className="mt-12">
             <h2 className="font-display text-xl font-semibold uppercase tracking-widest text-muted">
-              <a href={`#/portfolio/${c.slug}`} className="hover:text-text transition-colors">
+              <a href={`/portfolio/${c.slug}`} className="hover:text-text transition-colors">
                 • {c.label}
               </a>
             </h2>
