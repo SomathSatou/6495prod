@@ -11,6 +11,7 @@ import ContactPage from './pages/ContactPage'
 import LegalPage from './pages/LegalPage'
 import { seoFor } from './seo'
 import { workBySlug } from './data/works'
+import { trackPageView } from './matomo'
 
 const normalize = (p: string) => (p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p)
 
@@ -70,6 +71,10 @@ export default function App({ path }: { path?: string }) {
       document.head.appendChild(link)
     }
     link.setAttribute('href', seo.canonical)
+  }, [route])
+
+  useEffect(() => {
+    trackPageView()
   }, [route])
 
   let page
